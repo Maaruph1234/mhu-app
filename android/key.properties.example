@@ -1,0 +1,8 @@
+## Copy this file to android/key.properties (NOT committed -- see .gitignore)
+## and fill in the real values from the keystore you generate. See the
+## "Build a signed release APK" instructions for the keytool command.
+
+storePassword=REPLACE_WITH_KEYSTORE_PASSWORD
+keyPassword=REPLACE_WITH_KEY_PASSWORD
+keyAlias=mhu-release
+storeFile=../mhu-release-key.jks

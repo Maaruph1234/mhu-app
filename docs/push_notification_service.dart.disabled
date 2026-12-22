@@ -1,0 +1,60 @@
+import 'dart:async';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+/// Phone push notifications (money in/out, purchases...). The server sends them
+/// through Firebase Cloud Messaging whenever a row is added to `notifications`.
+///
+/// Everything here is best-effort: if Firebase isn't configured for this build
+/// (no matching google-services.json) the app simply runs without push.
+class PushNotificationService {
+  static bool _started = false;
+
+  static Future<void> init() async {
+    if (_started) return;
+    try {
+      await Firebase.initializeApp();
+    } catch (e) {
+      debugPrint('Push disabled (Firebase not configured): $e');
+      return;
+    }
+    _started = true;
+
+    final auth = Supabase.instance.client.auth;
+    // Register now if already signed in, and again on every sign-in.
+    if (auth.currentSession != null) unawaited(_register());
+    auth.onAuthStateChange.listen((state) {
+      if (state.event == AuthChangeEvent.signedIn && state.session != null) {
+        unawaited(_register());
+      }
+    });
+    FirebaseMessaging.instance.onTokenRefresh.listen((t) => unawaited(_save(t)));
+  }
+
+  static Future<void> _register() async {
+    try {
+      final fm = FirebaseMessaging.instance;
+      // Android 13+ shows a permission prompt here.
+      final settings = await fm.requestPermission();
+      if (settings.authorizationStatus == AuthorizationStatus.denied) return;
+      final token = await fm.getToken();
+      if (token != null) await _save(token);
+    } catch (e) {
+      debugPrint('Push register failed: $e');
+    }
+  }
+
+  static Future<void> _save(String token) async {
+    try {
+      if (Supabase.instance.client.auth.currentSession == null) return;
+      await Supabase.instance.client.rpc('register_device_token', params: {
+        'p_token': token,
+        'p_platform': defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
+      });
+    } catch (e) {
+      debugPrint('Saving push token failed: $e');
+    }
+  }
+}

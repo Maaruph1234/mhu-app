@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "221230123891",
+    "project_id": "mhu-app-9735d",
+    "storage_bucket": "mhu-app-9735d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:221230123891:android:75e69b47e660e7a3f1d306",
+        "android_client_info": {
+          "package_name": "com.mhu.mhu_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzCZ0x12pEmhUy2DP6IX7Uw53ItJIGfh4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

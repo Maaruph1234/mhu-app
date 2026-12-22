@@ -1,0 +1,40 @@
+class AppRoutes {
+  AppRoutes._();
+
+  static const String splash = '/';
+  static const String onboarding = '/onboarding';
+  static const String login = '/login';
+  static const String register = '/register';
+  static const String checkEmail = '/check-email';
+  static const String home = '/home';
+  static const String wallet = '/wallet';
+  static const String sendMoney = '/send-money';
+  static const String receiveMoney = '/receive-money';
+  static const String transactionHistory = '/transactions';
+  static const String transactionSuccess = '/transaction-success';
+  static const String dispatch = '/dispatch';
+  static const String priceCalculator = '/price-calculator';
+  static const String liveTracking = '/tracking';
+  static const String chat = '/chat';
+  static const String services = '/services';
+  static const String buyAirtime = '/buy-airtime';
+  static const String buyData = '/buy-data';
+  static const String buyVoice = '/buy-voice';
+  static const String buyElectricity = '/buy-electricity';
+  static const String buyCableTv = '/buy-cable-tv';
+  static const String examPins = '/exam-pins';
+  static const String referrals = '/referrals';
+  static const String interstateDelivery = '/interstate-delivery';
+  static const String notifications = '/notifications';
+  static const String profile = '/profile';
+  static const String securitySettings = '/security-settings';
+  static const String businessDashboard = '/business';
+  static const String bulkDelivery = '/business/bulk-delivery';
+  static const String invoices = '/business/invoices';
+  static const String riderDashboard = '/rider';
+  static const String deliveryRequest = '/rider/request';
+  static const String earnings = '/rider/earnings';
+  static const String fundWallet = '/fund-wallet';
+  static const String esim = '/esim';
+  static const String flightBooking = '/flight-booking';
+}
