@@ -9,11 +9,10 @@ workflows:
       flutter: stable
       xcode: latest
       cocoapods: default
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.mhuglobal.app
+      vars:
+        BUNDLE_ID: com.mhuglobal.app
       groups:
-        - mhu_secrets # SUPABASE_URL, SUPABASE_ANON_KEY
+        - mhu_secrets # SUPABASE_URL, SUPABASE_ANON_KEY, CERTIFICATE_PRIVATE_KEY
     scripts:
       - name: Create .env
         script: |
@@ -28,7 +27,14 @@ workflows:
           cd ios
           pod install
       - name: Set up signing
-        script: xcode-project use-profiles
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create \
+            --certificate-key=@env:CERTIFICATE_PRIVATE_KEY
+          keychain add-certificates
+          xcode-project use-profiles
       - name: Build IPA
         script: flutter build ipa --release --export-options-plist=/Users/builder/export_options.plist
     artifacts:
