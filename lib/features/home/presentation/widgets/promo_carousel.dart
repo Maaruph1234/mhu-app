@@ -60,7 +60,7 @@ class _PromoCarouselState extends State<PromoCarousel> {
                   onTap: () => widget.onTap(i),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(AppSizes.radiusMd),
-                    child: Image.asset(PromoCarousel.banners[i], fit: BoxFit.cover),
+                    child: Image.asset(PromoCarousel.banners[i], fit: BoxFit.cover, cacheWidth: 1000),
                   ),
                 ),
               ),

@@ -42,7 +42,7 @@ class _OfflineGateState extends State<OfflineGate> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _check();
-    _timer = Timer.periodic(const Duration(seconds: 4), (_) => _check());
+    _timer = Timer.periodic(const Duration(seconds: 15), (_) => _check());
     _sub = Connectivity().onConnectivityChanged.listen((_) => _check());
   }
 

@@ -36,7 +36,9 @@ workflows:
           keychain add-certificates
           xcode-project use-profiles
       - name: Build IPA
-        script: flutter build ipa --release --export-options-plist=/Users/builder/export_options.plist
+        script: |
+          flutter config --no-enable-swift-package-manager
+          flutter build ipa --release --export-options-plist=/Users/builder/export_options.plist
     artifacts:
       - build/ios/ipa/*.ipa
     publishing:

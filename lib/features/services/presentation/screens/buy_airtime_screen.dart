@@ -1393,7 +1393,7 @@ class _HotOfferImageCard extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Image.asset(image, fit: BoxFit.cover),
+            Image.asset(image, fit: BoxFit.cover, cacheWidth: 800),
             DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
