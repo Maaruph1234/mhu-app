@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -24,6 +26,7 @@ class _SplashScreenState extends State<SplashScreen> {
   bool _ready = false;
   bool _fading = false;
   bool _navigated = false;
+  Timer? _maxTimer;
 
   @override
   void initState() {
@@ -47,6 +50,8 @@ class _SplashScreenState extends State<SplashScreen> {
     });
 
     _controller.addListener(_onVideoTick);
+    // Don't make people wait for the whole 4s video on every launch.
+    _maxTimer = Timer(const Duration(milliseconds: 2500), _goNext);
   }
 
   void _onVideoTick() {
@@ -85,6 +90,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   void dispose() {
+    _maxTimer?.cancel();
     _controller.removeListener(_onVideoTick);
     _controller.dispose();
     super.dispose();
